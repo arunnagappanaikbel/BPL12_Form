@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket Tournament Player Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
+    <h1 class="text-2xl font-bold text-center mb-4">🏏 Cricket Tournament Registration</h1>
+    <form id="playerForm" class="space-y-4">
+      <input class="w-full p-2 border rounded" type="text" id="name" placeholder="Full Name" required>
+      <input class="w-full p-2 border rounded" type="text" id="team" placeholder="Team Name" required>
+      <input class="w-full p-2 border rounded" type="tel" id="phone" placeholder="Phone Number" required>
+      <input class="w-full p-2 border rounded" type="email" id="email" placeholder="Email Address" required>
+      
+      <label class="block text-sm font-semibold">Jersey Size</label>
+      <select id="jersey" class="w-full p-2 border rounded" required>
+        <option value="">Select Size</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+        <option>XXL</option>
+      </select>
+
+      <div class="border-t pt-4">
+        <h2 class="font-semibold text-lg mb-2">💰 Entry Fee Payment (₹200)</h2>
+        <p class="text-sm mb-2">Please scan the QR code below using Google Pay, PhonePe, or Paytm to pay ₹200.</p>
+        <img src="YOUR_QR_IMAGE_URL_HERE" alt="UPI QR" class="w-48 mx-auto mb-3 border rounded">
+        <label class="block text-sm mb-1 font-semibold">Upload Payment Screenshot</label>
+        <input type="file" id="paymentProof" accept="image/*" class="w-full p-2 border rounded" required>
+      </div>
+
+      <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded hover:bg-green-700">
+        Submit Registration
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('playerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('✅ Registration submitted successfully! Your payment will be verified shortly.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
